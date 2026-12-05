@@ -1,0 +1,16 @@
+{
+  "name": "Gestion Mobile — بيع العمال",
+  "short_name": "Gestion Mobile",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7f6",
+  "theme_color": "#1e6f5c",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e6f5c'/><text x='50' y='72' font-size='60' text-anchor='middle'>🛒</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

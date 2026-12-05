@@ -1,0 +1,140 @@
+:root {
+  --primary: #1e6f5c;
+  --primary-dark: #145242;
+  --primary-light: #e7f2ef;
+  --danger: #b91c1c;
+  --ok: #166534;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --text: #111827;
+  --bg: #f5f7f6;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  background: var(--bg); color: var(--text);
+  font-size: 16px;
+  overscroll-behavior: none;
+}
+
+#app { max-width: 520px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--primary); color: #fff;
+  padding: 12px 14px; box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.topbar .brand { font-size: 17px; }
+.worker-badge { font-size: 12px; background: rgba(255,255,255,.18); padding: 3px 9px; border-radius: 20px; }
+.topbar-btns { margin-inline-start: auto; display: flex; gap: 8px; }
+.icon-btn { background: rgba(255,255,255,.14); color: #fff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 16px; cursor: pointer; }
+
+/* Bottom nav */
+.bottom-nav {
+  position: sticky; bottom: 0; z-index: 20;
+  display: flex; background: #fff; border-top: 1px solid var(--border);
+}
+.bottom-nav button {
+  flex: 1; padding: 13px 4px; border: none; background: none;
+  font-size: 14px; color: var(--muted); cursor: pointer;
+  border-top: 3px solid transparent; font-weight: 600;
+}
+.bottom-nav button.active { color: var(--primary); border-top-color: var(--primary); }
+
+main { flex: 1; padding: 14px; }
+
+/* Cards */
+.card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.card-title { font-weight: 700; margin-bottom: 10px; font-size: 15px; }
+
+/* Forms */
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+.field input, .field select {
+  width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 9px;
+  font-size: 16px; font-family: inherit; background: #fff; color: var(--text); outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,111,92,.12); }
+
+/* Buttons */
+.btn { display: inline-block; width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:active { background: var(--primary-dark); }
+.btn-ghost { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { width: auto; padding: 8px 14px; font-size: 14px; }
+
+/* Search suggestions */
+.sugg { position: relative; }
+.sugg-list {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 30;
+  background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.15); max-height: 260px; overflow-y: auto; display: none;
+}
+.sugg-list.show { display: block; }
+.sugg-item { padding: 11px 12px; cursor: pointer; border-bottom: 1px solid var(--border); }
+.sugg-item:last-child { border-bottom: none; }
+.sugg-item:active { background: var(--primary-light); }
+
+/* Sale items */
+.sale-items { margin-top: 4px; }
+.sale-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.sale-row .prod { flex: 1; }
+.sale-row .prod .name { font-weight: 600; font-size: 14px; }
+.sale-row .prod .code { font-size: 12px; color: var(--muted); }
+.sale-row input { width: 58px; padding: 7px; border: 1px solid var(--border); border-radius: 7px; text-align: center; font-size: 15px; }
+.sale-row .line-total { min-width: 64px; text-align: end; font-weight: 700; font-size: 14px; }
+.rm-btn { background: none; border: none; color: var(--danger); font-size: 18px; cursor: pointer; padding: 4px; }
+
+.totals { margin-top: 10px; border-top: 2px solid var(--border); padding-top: 10px; }
+.total-row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 5px; }
+.total-row.big { font-size: 19px; font-weight: 800; color: var(--primary-dark); }
+
+/* Lists */
+.list-item { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.list-item:last-child { border-bottom: none; }
+.list-item .l1 { font-weight: 600; }
+.list-item .l2 { font-size: 12px; color: var(--muted); }
+.muted { color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: #111; color: #fff; padding: 11px 18px; border-radius: 30px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 100; max-width: 90%;
+}
+.toast.show { opacity: 1; }
+.toast.err { background: var(--danger); }
+.toast.ok { background: var(--ok); }
+
+/* Settings */
+.set-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.set-row .k { font-weight: 600; }
+
+.hidden { display: none !important; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.modal-box { background: #fff; width: 100%; max-width: 520px; border-radius: 16px 16px 0 0; padding: 16px; max-height: 85vh; overflow-y: auto; }
+.modal-title { font-weight: 800; font-size: 17px; margin-bottom: 12px; }
+
+/* Print (receipt 58mm) */
+#printArea { display: none; }
+@media print {
+  body * { visibility: hidden; }
+  #printArea, #printArea * { visibility: visible; }
+  #printArea { display: block; position: absolute; left: 0; top: 0; width: 58mm; }
+}
+.receipt { width: 58mm; font-family: monospace; font-size: 12px; line-height: 1.35; color: #000; }
+.receipt .center { text-align: center; }
+.receipt .shop { font-weight: bold; font-size: 14px; }
+.receipt hr { border: none; border-top: 1px dashed #000; margin: 4px 0; }
+.receipt table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.receipt td { padding: 1px 0; vertical-align: top; }
+.receipt .num { text-align: right; white-space: nowrap; }
+.receipt .big { font-size: 15px; font-weight: bold; }
