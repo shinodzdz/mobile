@@ -176,18 +176,24 @@ async function renderSale() {
 function renderSaleItems() {
   const box = $('#saleItems');
   const items = currentSale.items;
-  if (!items.length) { box.innerHTML = '<div class="muted">لا توجد منتجات — ابحث وأضف</div>'; }
-  else {
-    box.innerHTML = items.map((it, i) => `
-      <div class="sale-row">
-        <div class="prod"><div class="name">${esc(it.name)}</div><div class="code">${esc(it.code)} — ${fmt(it.price)}</div></div>
-        <input type="number" min="1" step="1" value="${it.qty}" data-i="${i}" class="qty">
-        <div class="line-total">${fmt(it.qty * it.price)}</div>
-        <button class="rm-btn" data-i="${i}">✕</button>
-      </div>`).join('');
-    $$('#saleItems .qty').forEach(inp => inp.addEventListener('input', e => { const i = +e.target.dataset.i; currentSale.items[i].qty = Math.max(1, +e.target.value || 1); recalc(); renderSaleItems(); }));
-    $$('#saleItems .rm-btn').forEach(b => b.addEventListener('click', e => { currentSale.items.splice(+e.target.dataset.i, 1); recalc(); renderSaleItems(); }));
-  }
+  if (!items.length) { box.innerHTML = '<div class="muted">لا توجد منتجات — ابحث وأضف</div>'; return; }
+  box.innerHTML = items.map((it, i) => `
+    <div class="sale-row">
+      <div class="prod"><div class="name">${esc(it.name)}</div><div class="code">${esc(it.code)} — ${fmt(it.price)}</div></div>
+      <input type="text" inputmode="decimal" value="${it.qty}" data-i="${i}" class="qty">
+      <div class="line-total" data-i="${i}">${fmt(it.qty * it.price)}</div>
+      <button class="rm-btn" data-i="${i}">✕</button>
+    </div>`).join('');
+  $$('#saleItems .qty').forEach(inp => inp.addEventListener('input', e => {
+    const i = +e.target.dataset.i;
+    const val = parseFloat(String(e.target.value).replace(',', '.'));
+    currentSale.items[i].qty = (val > 0 ? val : 0);
+    const row = e.target.closest('.sale-row');
+    const lt = row ? row.querySelector('.line-total') : null;
+    if (lt) lt.textContent = fmt((currentSale.items[i].qty || 0) * currentSale.items[i].price);
+    recalc();
+  }));
+  $$('#saleItems .rm-btn').forEach(b => b.addEventListener('click', e => { currentSale.items.splice(+e.target.dataset.i, 1); recalc(); renderSaleItems(); }));
 }
 
 function recalc() {
@@ -238,6 +244,7 @@ function addProduct(d) {
 /* Save sale */
 async function saveSale() {
   if (!currentSale.client_code && !currentSale.client_name) { toast('اختر الزبون أولاً', 'err'); return; }
+  currentSale.items = currentSale.items.filter(it => it.qty > 0);
   if (!currentSale.items.length) { toast('أضف منتجات أولاً', 'err'); return; }
   currentSale.date = today();
   await idbPut('sales', currentSale);
